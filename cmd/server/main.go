@@ -46,10 +46,14 @@ func main() {
 }
 
 func newRouter() *mux.Router {
-	router := mux.NewRouter()
-	router.HandleFunc("/healthcheck", handleHealthCheck).Methods("GET")
-	router.Handle("/upload", http.HandlerFunc(handleUpload))
-	return router
+	r := mux.NewRouter()
+	r.HandleFunc("/healthcheck", handleHealthCheck).Methods(http.MethodGet)
+	r.HandleFunc("/upload", handleUpload).Methods(http.MethodPost)
+
+	r.HandleFunc("/books", handleBooks).Methods(http.MethodGet)
+	r.HandleFunc("/books/{id}", handleBookID).Methods(http.MethodGet)
+
+	return r
 }
 
 func handleHealthCheck(w http.ResponseWriter, _ *http.Request) {

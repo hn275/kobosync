@@ -71,6 +71,7 @@ func TestUploadEpub(t *testing.T) {
 
 	expectedChecksum := sha256.Sum256(b)
 	assert.Equal(t, ebook.UID(), book.ID)
+	assert.Equal(t, ebook.Title()[0], book.Title)
 	assert.Equal(t, expectedChecksum, book.Checksum)
 	assert.Equal(t, database.FormatEPUB, book.Format)
 	assert.Equal(t, b, book.Data)

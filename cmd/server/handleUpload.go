@@ -33,7 +33,7 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 			"failed to read request",
 			http.StatusInternalServerError,
 		)
-		slog.Error("failed to read request body", "err", err)
+		slog.Error("failed to read request body", "error", err)
 		return
 	}
 
@@ -59,7 +59,7 @@ func handleUpload(w http.ResponseWriter, r *http.Request) {
 		}
 
 		http.Error(w, "failed to save file", http.StatusInternalServerError)
-		slog.Error("failed to save file", "err", err)
+		slog.Error("failed to save file", "error", err)
 		return
 	}
 
@@ -89,8 +89,7 @@ func (e *epubHandler) newHandler(buf []byte) error {
 }
 
 func (h *epubHandler) saveFile() (string, error) {
-	db := database.New()
-
 	uid := h.eReader.UID()
-	return uid, db.NewBook(uid, h.buf, database.FormatEPUB)
+	title := h.eReader.Title()[0]
+	return uid, database.New().NewBook(uid, title, h.buf, database.FormatEPUB)
 }
