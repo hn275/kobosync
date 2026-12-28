@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gorilla/mux"
 	"github.com/hn275/kobosync/internal/database"
@@ -36,10 +37,13 @@ func handleBooks(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Add("Content-Type", "application/text")
 	w.WriteHeader(http.StatusOK)
-	for _, book := range books {
-		out := fmt.Sprintf("%s\n", book.String())
-		w.Write([]byte(out))
+
+	out := make([]string, len(books))
+	for i, book := range books {
+		out[i] = book.String()
 	}
+
+	w.Write([]byte(strings.Join(out, "\n")))
 }
 
 func handleBookID(w http.ResponseWriter, r *http.Request) {

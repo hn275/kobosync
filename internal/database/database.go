@@ -63,7 +63,7 @@ func Init(driver Driver, dataSourceName string) error {
 	if err != nil {
 		return err
 	}
-	slog.Debug("Created books table")
+	slog.Debug("Created base", "file", dataSourceName, "table", "books")
 
 	return nil
 }
@@ -166,4 +166,8 @@ func (db *DB) GetBooks(after string, limit uint) ([]Book, error) {
 	}
 
 	return books, rows.Err()
+}
+
+func (db *DB) Conn() (*sql.DB, *sync.Mutex) {
+	return db.sqldb, db.mut
 }
